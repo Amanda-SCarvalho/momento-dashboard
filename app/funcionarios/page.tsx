@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect,useState } from "react"
+import { useEffect, useState } from "react"
 import Sidebar from "../components/layout/Sidebar"
 import {
     Search,
@@ -11,15 +11,15 @@ import {
 
 export default function Funcionarios() {
 
-    const [funcionarios,setFuncionarios] = useState<any[]>([])
-    const [busca,setBusca] = useState("")
+    const [funcionarios, setFuncionarios] = useState<any[]>([])
+    const [busca, setBusca] = useState("")
 
     async function carregarFuncionarios() {
 
         const res = await fetch("/api/funcionarios")
         const data = await res.json()
 
-        if(Array.isArray(data)) {
+        if (Array.isArray(data)) {
             setFuncionarios(data)
         }
 
@@ -27,22 +27,22 @@ export default function Funcionarios() {
 
     useEffect(() => {
         carregarFuncionarios()
-    },[])
+    }, [])
 
-    async function deletarFuncionario(id:number) {
+    async function deletarFuncionario(id: number) {
 
         const confirmar = confirm("Deseja deletar este funcionário?")
 
-        if(!confirmar) return
+        if (!confirmar) return
 
-        await fetch(`/api/funcionarios/${id}`,{
-            method:"DELETE"
+        await fetch(`/api/funcionarios/${id}`, {
+            method: "DELETE"
         })
 
         carregarFuncionarios()
     }
 
-    const funcionariosFiltrados = funcionarios.filter((funcionario:any) => {
+    const funcionariosFiltrados = funcionarios.filter((funcionario: any) => {
 
         const texto = `
             ${funcionario.primeiro_nome}
@@ -129,6 +129,69 @@ export default function Funcionarios() {
 
                 </div>
 
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6">
+
+                        <p className="text-zinc-500 mb-2">
+                            Total Funcionários
+                        </p>
+
+                        <h2 className="text-3xl font-bold">
+                            {funcionarios.length}
+                        </h2>
+
+                    </div>
+
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6">
+
+                        <p className="text-zinc-500 mb-2">
+                            Média Salarial
+                        </p>
+
+                        <h2 className="text-3xl font-bold">
+
+                            R$ {
+
+                                (
+                                    funcionarios.reduce(
+                                        (acc: number, f: any) =>
+                                            acc + Number(f.salario),
+                                        0
+                                    ) / funcionarios.length
+
+                                ).toFixed(2)
+
+                            }
+
+                        </h2>
+
+                    </div>
+
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6">
+
+                        <p className="text-zinc-500 mb-2">
+                            Folha Salarial
+                        </p>
+
+                        <h2 className="text-3xl font-bold">
+
+                            R$ {
+
+                                funcionarios.reduce(
+                                    (acc: number, f: any) =>
+                                        acc + Number(f.salario),
+                                    0
+                                ).toFixed(2)
+
+                            }
+
+                        </h2>
+
+                    </div>
+
+                </div>
+
                 <div
                     className="
                         overflow-x-auto
@@ -146,15 +209,23 @@ export default function Funcionarios() {
                             <tr>
 
                                 <th className="text-left p-5 text-zinc-400 font-medium">
-                                    Nome
+                                    Funcionário
                                 </th>
 
                                 <th className="text-left p-5 text-zinc-400 font-medium">
-                                    Email
+                                    Departamento
+                                </th>
+
+                                <th className="text-left p-5 text-zinc-400 font-medium">
+                                    Cargo
                                 </th>
 
                                 <th className="text-left p-5 text-zinc-400 font-medium">
                                     Salário
+                                </th>
+
+                                <th className="text-left p-5 text-zinc-400 font-medium">
+                                    Contratação
                                 </th>
 
                                 <th className="text-left p-5 text-zinc-400 font-medium">
@@ -167,41 +238,72 @@ export default function Funcionarios() {
 
                         <tbody>
 
-                            {funcionariosFiltrados.map((funcionario:any) => (
+                            {funcionariosFiltrados.map((funcionario: any) => (
 
                                 <tr
                                     key={funcionario.funcionario_id}
                                     className="
-                                        border-t
-                                        border-zinc-800
-                                        hover:bg-zinc-900/40
-                                        transition
-                                    "
+                border-t
+                border-zinc-800
+                hover:bg-zinc-900/40
+                transition
+            "
                                 >
 
                                     <td className="p-5">
 
-                                        <div>
+                                        <div className="flex items-center gap-4">
 
-                                            <h2 className="font-medium">
-                                                {funcionario.primeiro_nome}{" "}
-                                                {funcionario.sobrenome}
-                                            </h2>
+                                            <div
+                                                className="
+                            w-12
+                            h-12
+                            rounded-full
+                            bg-zinc-800
+                            flex
+                            items-center
+                            justify-center
+                            font-bold
+                        "
+                                            >
+                                                {funcionario.primeiro_nome?.charAt(0)}
+                                            </div>
 
-                                            <p className="text-sm text-zinc-500">
-                                                ID #{funcionario.funcionario_id}
-                                            </p>
+                                            <div>
+
+                                                <h2 className="font-medium">
+                                                    {funcionario.primeiro_nome}{" "}
+                                                    {funcionario.sobrenome}
+                                                </h2>
+
+                                                <p className="text-sm text-zinc-500">
+                                                    {funcionario.email}
+                                                </p>
+
+                                            </div>
 
                                         </div>
 
                                     </td>
 
                                     <td className="p-5 text-zinc-300">
-                                        {funcionario.email}
+                                        {funcionario.departamento_nome}
                                     </td>
 
-                                    <td className="p-5">
-                                        R$ {funcionario.salario}
+                                    <td className="p-5 text-zinc-300">
+                                        {funcionario.cargo_nome}
+                                    </td>
+
+                                    <td className="p-5 font-medium">
+                                        R$ {Number(funcionario.salario).toLocaleString()}
+                                    </td>
+
+                                    <td className="p-5 text-zinc-400">
+
+                                        {new Date(
+                                            funcionario.data_contratacao
+                                        ).toLocaleDateString("pt-BR")}
+
                                     </td>
 
                                     <td className="p-5">
@@ -210,12 +312,12 @@ export default function Funcionarios() {
 
                                             <button
                                                 className="
-                                                    p-2
-                                                    rounded-xl
-                                                    bg-zinc-900
-                                                    hover:bg-zinc-800
-                                                    transition
-                                                "
+                            p-2
+                            rounded-xl
+                            bg-zinc-900
+                            hover:bg-zinc-800
+                            transition
+                        "
                                             >
                                                 <Pencil size={18} />
                                             </button>
@@ -227,13 +329,13 @@ export default function Funcionarios() {
                                                     )
                                                 }
                                                 className="
-                                                    p-2
-                                                    rounded-xl
-                                                    bg-zinc-900
-                                                    hover:bg-red-500/20
-                                                    hover:text-red-400
-                                                    transition
-                                                "
+                            p-2
+                            rounded-xl
+                            bg-zinc-900
+                            hover:bg-red-500/20
+                            hover:text-red-400
+                            transition
+                        "
                                             >
                                                 <Trash2 size={18} />
                                             </button>

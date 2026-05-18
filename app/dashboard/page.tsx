@@ -1,12 +1,13 @@
 "use client"
 
-import { useEffect,useState } from "react"
+import { useEffect, useState } from "react"
 import Sidebar from "../components/layout/Sidebar"
 import Card from "../components/ui/Card"
+import VendasChart from "../components/charts/VendasChart"
 
 export default function Dashboard() {
 
-    const [dados,setDados] = useState<any>(null)
+    const [dados, setDados] = useState<any>(null)
 
     useEffect(() => {
 
@@ -16,9 +17,9 @@ export default function Dashboard() {
                 setDados(data)
             })
 
-    },[])
+    }, [])
 
-    if(!dados) {
+    if (!dados) {
         return (
             <div className="flex min-h-screen bg-black text-white">
                 <Sidebar />
@@ -84,7 +85,7 @@ export default function Dashboard() {
 
                         <div className="space-y-4">
 
-                            {dados.ultimosFuncionarios?.map((funcionario:any) => (
+                            {dados.ultimosFuncionarios?.map((funcionario: any) => (
 
                                 <div
                                     key={funcionario.funcionario_id}

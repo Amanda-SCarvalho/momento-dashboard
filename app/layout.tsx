@@ -35,10 +35,8 @@ export default function RootLayout({
 
         <div className="app-layout">
 
-          {/* BACKGROUND */}
           <div className="bg-gradient"></div>
 
-          {/* CONTEÚDO */}
           <main className="main-content">
             {children}
           </main>
